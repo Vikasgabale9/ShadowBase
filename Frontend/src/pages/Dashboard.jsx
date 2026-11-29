@@ -1,4 +1,7 @@
-
+import { useEffect, useState } from "react";
+import employeeService from "../services/employeeService";
+import departmentService from "../services/departmentService";
+import projectService from "../services/projectService";
 import {
   Users,
   Building2,
@@ -7,24 +10,52 @@ import {
 } from "lucide-react";
 
 function Dashboard() {
+  const [counts, setCounts] = useState({
+    employees: "--",
+    departments: "--",
+    projects: "--"
+  });
+
+  useEffect(() => {
+    const fetchCounts = async () => {
+      try {
+        const [employees, departments, projects] = await Promise.all([
+          employeeService.getAllEmployees(),
+          departmentService.getAllDepartments(),
+          projectService.getAllProjects()
+        ]);
+
+        setCounts({
+          employees: employees.length,
+          departments: departments.length,
+          projects: projects.length
+        });
+      } catch (error) {
+        console.error("Error fetching dashboard counts:", error);
+      }
+    };
+
+    fetchCounts();
+  }, []);
+
   const stats = [
     {
       title: "Total Employees",
-      value: "--",
+      value: counts.employees,
       description: "Employee records",
       icon: Users,
       color: "blue"
     },
     {
       title: "Departments",
-      value: "--",
+      value: counts.departments,
       description: "Organizational units",
       icon: Building2,
       color: "green"
     },
     {
       title: "Projects",
-      value: "--",
+      value: counts.projects,
       description: "Project records",
       icon: BriefcaseBusiness,
       color: "purple"
