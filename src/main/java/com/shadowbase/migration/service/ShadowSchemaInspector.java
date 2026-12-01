@@ -46,6 +46,8 @@ public class ShadowSchemaInspector {
 
         validateTableName(tableName);
 
+
+
         List<ColumnMetadata> columns = new ArrayList<>();
 
         DatabaseMetaData metadata = connection.getMetaData();

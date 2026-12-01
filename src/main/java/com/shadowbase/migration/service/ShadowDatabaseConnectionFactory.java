@@ -22,6 +22,7 @@ public class ShadowDatabaseConnectionFactory {
             Pattern.compile("[a-z][a-z0-9_]*");
 
     private final ShadowDatabaseProperties properties;
+    
     private final ShadowDatabaseManager shadowDatabaseManager;
 
     public ShadowDatabaseConnectionFactory(
