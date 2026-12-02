@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.sql.SQLException;
 
+
+
 @RestController
 @RequestMapping("/api/migrations")
 public class SchemaComparisonController {
