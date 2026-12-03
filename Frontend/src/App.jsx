@@ -14,6 +14,7 @@ function isAuthenticated() {
   return Boolean(localStorage.getItem("token"));
 }
 
+
 // Protect dashboard routes
 function ProtectedRoute({ children }) {
   if (!isAuthenticated()) {

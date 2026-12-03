@@ -11,6 +11,7 @@ function DashboardLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleMenuClick = () => {
+    
     if (window.innerWidth <= 768) {
       setMobileOpen((previous) => !previous);
     } else {

@@ -10,6 +10,7 @@ import {
   X
 } from "lucide-react";
 
+
 function Sidebar({ collapsed, mobileOpen, onClose }) {
   const menuItems = [
     {
@@ -18,6 +19,7 @@ function Sidebar({ collapsed, mobileOpen, onClose }) {
       icon: LayoutDashboard,
       end: true
     },
+    
     {
       title: "Employees",
       path: "/dashboard/employees",

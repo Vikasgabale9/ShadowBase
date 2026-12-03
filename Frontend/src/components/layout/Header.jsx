@@ -11,6 +11,7 @@ import {
 
 function Header({ onMenuClick }) {
   const navigate = useNavigate();
+  
   const [profileOpen, setProfileOpen] = useState(false);
 
   const user = JSON.parse(localStorage.getItem("user") || "{}");
