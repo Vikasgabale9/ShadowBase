@@ -12,6 +12,7 @@ public interface EmployeeService {
 
     EmployeeResponse getEmployeeById(Long id);
 
+//implemented dto response 
     List<EmployeeResponse> getAllEmployees();
 
     EmployeeResponse updateEmployee(Long id, EmployeeRequest request);
